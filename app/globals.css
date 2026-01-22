@@ -1,0 +1,175 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+  --black: #0A0A0A;
+  --white: #FAFAFA;
+  --fire: #FF4500;
+  --ember: #DC143C;
+  --charcoal: #1A1A1A;
+  --smoke: #2D2D2D;
+  --ash: #4A4A4A;
+  --heat: #FF6B35;
+  --pulse: #00FF88;
+  --warning: #FFD700;
+  --error: #FF0044;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  min-height: 100vh;
+  background-color: var(--black);
+  color: var(--white);
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Selection */
+::selection {
+  background-color: var(--fire);
+  color: var(--black);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--charcoal);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--smoke);
+  border-radius: 0;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ash);
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Fire glow effect */
+.fire-glow {
+  box-shadow: 0 0 20px rgba(255, 69, 0, 0.5);
+}
+
+.fire-glow-hover:hover {
+  box-shadow: 0 0 30px rgba(255, 69, 0, 0.6);
+}
+
+/* Pulse glow for active states */
+.pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(255, 69, 0, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(255, 69, 0, 0.6);
+  }
+}
+
+/* Flicker animation */
+.animate-flicker {
+  animation: flicker 1s ease-in-out infinite;
+}
+
+@keyframes flicker {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+/* Breathe animation for waveforms */
+.animate-breathe {
+  animation: breathe 3s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%, 100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(1.1);
+  }
+}
+
+/* Grid burn effect */
+.grid-burn {
+  background-image:
+    linear-gradient(rgba(255, 69, 0, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 69, 0, 0.1) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-position: -1px -1px;
+}
+
+/* Fire gradient text */
+.fire-text {
+  background: linear-gradient(135deg, var(--fire) 0%, var(--ember) 50%, var(--heat) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Button styles */
+.btn-primary {
+  @apply bg-fire text-black font-bold px-6 py-3 transition-all duration-200;
+}
+
+.btn-primary:hover {
+  @apply shadow-[0_0_20px_rgba(255,69,0,0.5)];
+}
+
+.btn-secondary {
+  @apply bg-transparent border border-fire text-fire font-bold px-6 py-3 transition-all duration-200;
+}
+
+.btn-secondary:hover {
+  @apply bg-fire text-black;
+}
+
+/* Card styles */
+.card {
+  @apply bg-charcoal border border-smoke p-6 transition-colors duration-200;
+}
+
+.card:hover {
+  @apply border-fire;
+}
+
+/* Input styles */
+.input {
+  @apply bg-black border border-smoke focus:border-fire text-white px-4 py-3 outline-none transition-colors duration-200;
+}
+
+/* Focus ring */
+.focus-fire:focus {
+  @apply outline-none ring-2 ring-fire ring-offset-2 ring-offset-black;
+}

@@ -1,0 +1,8 @@
+export { Hero } from './hero'
+export { Problem } from './problem'
+export { DemoSection } from './demo-section'
+export { HowItWorks } from './how-it-works'
+export { ForDevelopers } from './for-developers'
+export { ForArtists } from './for-artists'
+export { Manifesto } from './manifesto'
+export { Footer } from './footer'
